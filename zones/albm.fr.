@@ -3,7 +3,6 @@ $INCLUDE "zones/common"
 
 
 @			IN	A		76.76.21.21
-webmin		IN	CNAME	cname.vercel-dns.com.
 www			IN	CNAME	cname.vercel-dns.com.
 
 ;
@@ -16,7 +15,6 @@ www			IN	CNAME	cname.vercel-dns.com.
 ;
 ; Les services
 ;
-ldap		IN	CNAME	rns01
 passwords	IN	CNAME	rns01
 stalwart	IN	CNAME	rns01
 
