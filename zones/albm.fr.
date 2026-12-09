@@ -1,22 +1,77 @@
-$TTL 3600
-$INCLUDE "zones/common"
+@ IN SOA dns19.ovh.net. tech.ovh.net. (
+	2026120900	; Serial
+	86400		; Refresh
+	3600		; Retry
+	3600000		; Expire
+	60			; Minimum TTL
+)
+
+;
+; DNS Records
+;
+; Comme OVH ne supporte pas la modication des NS de la zone, on les commentes
+;@					IN	NS			dns19.ovh.net.
+;@					IN	NS			ns19.ovh.net.
 
 
-@			IN	A		76.76.21.21
-www			IN	CNAME	cname.vercel-dns.com.
+;
+; Web
+;
+@					IN	A		76.76.21.21
+www					IN	CNAME	cname.vercel-dns.com.
+
+
+;
+; Mails
+;
+@ 					IN	MX		10		rns01.albm.fr.
+mail 				IN	CNAME			rns01.albm.fr.
+autoconfig			IN	CNAME			rns01.albm.fr.
+autodiscover		IN	CNAME			rns01.albm.fr.
+
+_jmap._tcp			IN	SRV	0	1	443	rns01.albm.fr.
+_imaps._tcp			IN	SRV	0	1	993	rns01.albm.fr.
+_imap._tcp			IN	SRV	0	1	143	rns01.albm.fr.
+_pop3s._tcp			IN	SRV	0	1	995	rns01.albm.fr.
+_pop3._tcp			IN	SRV	0	1	110	rns01.albm.fr.
+_submissions._tcp	IN	SRV	0	1	465 rns01.albm.fr.
+_submission._tcp	IN	SRV	0	1	587 rns01.albm.fr.
+
+; SPF
+@				600	IN	TXT		"v=spf1 mx ra=postmaster -all"
+rns01			600	IN	TXT		"v=spf1 mx -all"
+; DMARC
+_dmarc				IN	TXT		"v=DMARC1; p=reject; rua=mailto:postmaster@albm.fr"
+; TLS Reporting
+_smtp._tls			IN	TXT		"v=TLSRPTv1; rua=mailto:postmaster@albm.fr"
+; STS
+mta-sts				IN	CNAME	rns01
+_mta-sts			IN	TXT		"v=STSv1; id=7774149275502093030"
+
+
+;
+; Les serveurs
+;
+rns01				IN	A		80.67.190.216
+rns01				IN	AAAA	2a00:5884:822a::1
+
 
 ;
 ; DKIM keys for albm.fr.
 ;
-202502e._domainkey IN TXT   "v=DKIM1; k=ed25519; h=sha256; p=mDiKS4ZtIxjilau3lklX4F9zG9IQEdRLzmdwiRCqfbs="
-202502r._domainkey IN TXT   "v=DKIM1; k=rsa; h=sha256; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2bpLGrdbxwZsQrHn+dT+gmOrm9bhMim4bL7C7vIGh0pcUkSeW+b8MQ7SIg6R/CCyDfRZ/V8qdautlttdIzTQfpJB6qWvNzKALT4lv2CVf9ICI9Gf6+7agfZYABTc7UtbLIP3xGCV9iwab6YNwmRMdA9Xq2gB6iMEVIf8SR/MpUaodTxdnCizP6Y" "0cGSgENGGxYr/UI9kiknIXuIEYFzuVaMSijJn97OrkjkzHGDqwuna50R3687+3YCGkq+cutxF559F1ETjgVDE8t6OBfDU3Hh3UU7PGMJhqTrQGlWnCkNU4XCVJYpylbj7vMpY1cL50UQR41HABQXSsbMW7XSiyQIDAQAB"
+202502e._domainkey	IN TXT		"v=DKIM1; k=ed25519; h=sha256; p=2fLVCgPvzg144SLOyqbiess/Dy9EQxinSpudgiuy6Ps="
+202502r._domainkey	IN TXT		(
+	"v=DKIM1; k=rsa; h=sha256; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA82GNhTfpqz5mhlhjX1diCWVkT45sQTynm6G/GiiPLJDLahFXWbCWiaXhA57j6PgML3Brdyl8aw8y3WDr/tZggGEUXbN1GqKYhHKffUBr0nVvx7itx7h29pT8DTAskwkWga00jG8fcgU/nGptEGG/h9D4lLLPcX86rkoEkQnkbjHnQE8jo5y31j7"
+	"PM81x8hgiskE+Q9b/5CrnuIsRtd1Y0TUsQ8ca3ToxZeNweYGBPCrmeX7xi2YxYhOgVjNRTvhUNZ1TS13gn+jfzJ0vnPR7Iajazv76B7GO3ThIUllEdNPpcJPE3ICRhieL8epZYjnAjNOrunSNmLHnRYXHBM2wSQIDAQAB"
+)
 
 
 ;
 ; Les services
 ;
-passwords	IN	CNAME	rns01
-stalwart	IN	CNAME	rns01
+passwords			IN	CNAME	rns01
+stalwart			IN	CNAME	rns01
+
 
 ; Google domain verification
-@		600	IN	TXT		"google-site-verification=ad778VSGOnaBMCBe3Gpv86-qvw_zJlTR7cv6VJwXDFE"
+@				600	IN	TXT		"google-site-verification=ad778VSGOnaBMCBe3Gpv86-qvw_zJlTR7cv6VJwXDFE"

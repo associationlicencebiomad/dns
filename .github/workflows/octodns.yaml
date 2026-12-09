@@ -1,6 +1,6 @@
 name: octoDNS
 
-on: 
+on:
   push:
     branches:
       - master
@@ -27,4 +27,4 @@ jobs:
           OVH_APPLICATION_KEY: ${{ secrets.OVH_APPLICATION_KEY }}
           OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
           OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
-        run: uv run octodns-sync --config-file=./config/production.yaml --doit
+        run: uv run octodns-sync --config-file=./config/production.yaml --doit --force
