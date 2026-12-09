@@ -59,7 +59,6 @@ rns01				IN	AAAA	2a00:5884:822a::1
 ;
 ; DKIM keys for albm.fr.
 ;
-202502e._domainkey	IN TXT		"v=DKIM1; k=ed25519; h=sha256; p=2fLVCgPvzg144SLOyqbiess/Dy9EQxinSpudgiuy6Ps="
 202502r._domainkey	IN TXT		(
 	"v=DKIM1; k=rsa; h=sha256; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA82GNhTfpqz5mhlhjX1diCWVkT45sQTynm6G/GiiPLJDLahFXWbCWiaXhA57j6PgML3Brdyl8aw8y3WDr/tZggGEUXbN1GqKYhHKffUBr0nVvx7itx7h29pT8DTAskwkWga00jG8fcgU/nGptEGG/h9D4lLLPcX86rkoEkQnkbjHnQE8jo5y31j7"
 	"PM81x8hgiskE+Q9b/5CrnuIsRtd1Y0TUsQ8ca3ToxZeNweYGBPCrmeX7xi2YxYhOgVjNRTvhUNZ1TS13gn+jfzJ0vnPR7Iajazv76B7GO3ThIUllEdNPpcJPE3ICRhieL8epZYjnAjNOrunSNmLHnRYXHBM2wSQIDAQAB"
